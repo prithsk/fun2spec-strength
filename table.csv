@@ -1,0 +1,8 @@
+model,generated,passed,tested,wrong_answers,rejected,reject_rate,specs_reject_none,specs_reject_all,ctrl_true,ctrl_exact,spec_holds_on_correct
+Llama-3.1-8B-Instruct,151,28,25,88,23,26.1,16,5,0/91,91/91,True
+Phi-4-mini-instruct,141,41,35,134,75,56.0,11,15,0/136,136/136,True
+QwQ-32B,22,10,8,30,24,80.0,0,3,0/30,30/30,True
+Qwen2.5-32B-Instruct,129,103,78,292,154,52.7,20,22,0/297,297/297,True
+Qwen2.5-Coder-7B-Instruct,142,85,80,307,81,26.4,56,18,0/307,307/307,True
+Qwen3-32B,127,91,69,265,120,45.3,29,22,0/267,267/267,True
+gemma-2-9b-it,130,59,51,191,132,69.1,11,28,0/193,193/193,True
