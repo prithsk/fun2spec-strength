@@ -1,0 +1,210 @@
+[
+ {
+  "fn": "truncate_number",
+  "post": "res_tmp >= 0.0 && res_tmp < 1.0",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "all_prefixes",
+  "post": "res_tmp.size() == str.length()",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "strlen",
+  "post": "res_tmp == str.length()",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "fizz_buzz",
+  "post": " (n <= 0 ==> res_tmp ==0) && res_tmp >=0 ",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 2
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "triples_sum_to_zero",
+  "post": " (res_tmp ==> EXISTS(0, l.size(), i, EXISTS(i+1, l.size(), j, EXISTS(j+1, l.size(), k, (l[i]+l[j]+l[k] == 0))))) ",
+  "spec": {
+   "status": "compile_error",
+   "err": "([&]() { for(int k = j + 1; k < l.size(); k++) { if((l[i] + l[j] + l[k] == 0)) return true; } return false; })()) return true; } return false; })()) return true; } return false; })())), 0); } return __orig;}\n      |                                                                                   ^\n"
+  },
+  "ctrl_true": {
+   "status": "compile_error",
+   "err": "lse; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                   ^\n"
+  },
+  "ctrl_exact": {
+   "status": "compile_error",
+   "err": "auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                   ^\n"
+  }
+ },
+ {
+  "fn": "car_race_collision",
+  "post": "res_tmp == n*n",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "derivative",
+  "post": "res_tmp.size() == xs.size() - 1",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "match_parens",
+  "post": "res_tmp == \"Yes\" || res_tmp == \"No\"",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "is_equal_to_sum_even",
+  "post": " res_tmp == ((n % 2 == 0) && (n >= 8)) ",
+  "spec": {
+   "status": "compile_error",
+   "err": "__ok = ( res_tmp == ((n % 2 == 0) && (n >= 8)) ); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, ( res_tmp == ((n % 2 == 0) && (n >= 8)) ), 0); } return __orig;}\n      |                                                                                   ^\n"
+  },
+  "ctrl_true": {
+   "status": "compile_error",
+   "err": "lse; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                   ^\n"
+  },
+  "ctrl_exact": {
+   "status": "compile_error",
+   "err": "auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                   ^\n"
+  }
+ },
+ {
+  "fn": "Strongest_Extension",
+  "post": " (res_tmp.substr(0, class_name.size()) == class_name) && (res_tmp[class_name.size()] == '.') ",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 2
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ }
+]

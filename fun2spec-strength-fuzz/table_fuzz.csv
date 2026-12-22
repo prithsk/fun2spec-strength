@@ -1,0 +1,8 @@
+model,old_specs,crash_on_tests,other_skips,call_themselves,specs,broke,wrong_answers,all_before,all_after_10,all_after_100,all_after,all_none_before,all_none_after,survivors,survivors_before,survivors_after,survivors_none_before,survivors_none_after
+Llama-3.1-8B-Instruct,25,1,0,0,24,2,87,27.6,27.6,27.6,27.6,15,15,22,27.8,27.8,14,14
+Phi-4-mini-instruct,35,2,0,0,33,4,128,55.5,55.5,57.0,57.0,11,11,29,54.5,54.5,11,11
+QwQ-32B,8,0,0,0,8,0,30,80.0,80.0,80.0,80.0,0,0,8,80.0,80.0,0,0
+Qwen2.5-32B-Instruct,78,1,0,0,77,1,293,52.9,53.6,53.9,54.3,19,19,76,53.6,55.0,18,18
+Qwen2.5-Coder-7B-Instruct,80,3,0,0,77,5,295,27.5,27.5,27.5,27.5,53,53,72,28.3,28.3,49,49
+Qwen3-32B,69,0,0,0,69,2,267,45.7,45.7,46.1,46.1,28,28,67,44.8,45.2,28,28
+gemma-2-9b-it,51,0,0,0,51,8,193,69.4,69.4,69.9,69.9,10,10,43,75.2,75.2,8,8

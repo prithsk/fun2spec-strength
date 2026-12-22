@@ -1,0 +1,610 @@
+[
+ {
+  "fn": "parse_nested_parens",
+  "post": "FORALL(0, all_levels.size(), i, res_tmp[i] >= 0)",
+  "spec": {
+   "status": "no_calls"
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "string_xor",
+  "post": "output.length() <= max(a.length(), b.length())",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "longest",
+  "post": "out.length() == res_tmp.length()",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "parse_music",
+  "post": "FORALL(0, res_tmp.size(), i, res_tmp[i] >= 1 && res_tmp[i] <= 4)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "find_closest_elements",
+  "post": "FORALL(0, numbers.size(), i, FORALL(0, numbers.size(), j, i!= j ==> abs(numbers[i] - numbers[j]) >= abs(out[0] - out[1])))",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "rescale_to_unit",
+  "post": "FORALL(0, numbers.size(), i, 0 <= numbers[i] && numbers[i] <= 1)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "concatenate",
+  "post": "FORALL(0, strings.size(), i, res_tmp.find(strings[i])!= std::string::npos)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 2
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "get_positive",
+  "post": "FORALL(0, res_tmp.size(), i, res_tmp[i] >= 0)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "sort_third",
+  "post": "!out.empty()",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "unique",
+  "post": "FORALL(0, res_tmp.size(), i, res_tmp[i] == res_tmp[i-1] || res_tmp[i]!= res_tmp[i-1])",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "sort_even",
+  "post": "FORALL(0, res_tmp.size(), i, (i % 2 == 0) == (res_tmp[i] == even[i/2]))",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 2
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "change_base",
+  "post": "res_tmp.length() > 0",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 2
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "common",
+  "post": "FORALL(0, out.size(), i, find(l2.begin(), l2.end(), out[i])!= l2.end())",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "derivative",
+  "post": "FORALL(0, out.size(), i, out[i] >= 0)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "circular_shift",
+  "post": "res_tmp.length() == xs.length()",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "solve",
+  "post": "bi!= \"\"",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "words_string",
+  "post": "FORALL(0, res_tmp.size(), i, res_tmp[i].length() > 0)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "by_length",
+  "post": "FORALL(0, res_tmp.size(), i, res_tmp[i] == \"One\" || res_tmp[i] == \"Two\" || res_tmp[i] == \"Three\" || res_tmp[i] == \"Four\" || res_tmp[i] == \"Five\" || res_tmp[i] == \"Six\" || res_tmp[i] == \"Seven\" || res_tmp[i] == \"Eight\" || res_tmp[i] == \"Nine\")",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "f",
+  "post": "FORALL(0, n, i, 0 <= res_tmp[i])",
+  "spec": {
+   "status": "no_calls"
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "exchange",
+  "post": "(num >= lst1.size() ==> res_tmp == \"YES\") && (num < lst1.size() ==> res_tmp == \"NO\")",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "match_parens",
+  "post": "res_tmp == \"Yes\" || res_tmp == \"No\"",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "maximum",
+  "post": "size(res_tmp) == k",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "get_odd_collatz",
+  "post": "FORALL(0, out.size(), i, out[i] >= 1) && FORALL(0, out.size(), i, out[i] % 2 == 0 || out[i] % 2 == 1)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "intersection",
+  "post": "(l < 2 ==> res_tmp == \"NO\") && (l >= 2 && FORALL(2, l, i, i * i > l || l % i!= 0) ==> res_tmp == \"YES\")",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "sorted_list_sum",
+  "post": "FORALL(0, out.size() - 1, i, out[i].length() <= out[i + 1].length()) && FORALL(0, out.size() - 1, i, out[i].length() == out[i + 1].length() ==> out[i] <= out[i + 1])",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "compare",
+  "post": "FORALL(0, out.size(), i, out[i] >= 0)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ },
+ {
+  "fn": "solve",
+  "post": "res_tmp < 0",
+  "spec": {
+   "status": "compile_error",
+   "err": "res_tmp = __orig; f2s_log(-1, (res_tmp < 0), 0); } return __orig;}\n      |                                                                                                                                                                                                                                ^\n"
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  }
+ },
+ {
+  "fn": "generate_integers",
+  "post": "FORALL(0, res_tmp.size(), i, res_tmp[i] % 2 == 0)",
+  "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_true": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 0
+  },
+  "ctrl_exact": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  }
+ }
+]
