@@ -2,12 +2,14 @@
  {
   "fn": "truncate_number",
   "post": "res_tmp >= 0 && res_tmp < 1",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 3
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -24,12 +26,14 @@
  {
   "fn": "mean_absolute_deviation",
   "post": "FORALL(0, numbers.size(), i, abs(numbers[i] - res_tmp) <= max(abs(numbers[0] - res_tmp), abs(numbers[numbers.size() - 1] - res_tmp)))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -46,11 +50,18 @@
  {
   "fn": "parse_nested_parens",
   "post": "all_levels.empty() || (FORALL(0, all_levels.size(), i, all_levels[i] >= 1))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -68,11 +79,18 @@
  {
   "fn": "filter_by_substring",
   "post": "FORALL(0, out.size(), i, out[i].find(substring) != string::npos)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -90,12 +108,14 @@
  {
   "fn": "sum_product",
   "post": "FORALL(0, numbers.size(), i, (sum_product(numbers)[0] == sum) && (sum_product(numbers)[1] == product))",
+  "cannot_test": true,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -112,11 +132,18 @@
  {
   "fn": "string_xor",
   "post": "output.length() == max(a.length(), b.length())",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
   },
   "ctrl_true": {
    "status": "ok",
@@ -134,11 +161,18 @@
  {
   "fn": "greatest_common_divisor",
   "post": "res_tmp > 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -156,11 +190,18 @@
  {
   "fn": "all_prefixes",
   "post": "FORALL(0, out.size(), i, out[i].length() <= str.length())",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -178,12 +219,14 @@
  {
   "fn": "how_many_times",
   "post": "out >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 1
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -200,11 +243,18 @@
  {
   "fn": "rescale_to_unit",
   "post": "FORALL(0, numbers.size(), i, numbers[i] >= 0 && numbers[i] <= 1)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -222,12 +272,14 @@
  {
   "fn": "strlen",
   "post": "res_tmp >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 2
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -244,11 +296,18 @@
  {
   "fn": "factorize",
   "post": "EXISTS(0, out.size(), j, out[j] > 1)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -266,11 +325,18 @@
  {
   "fn": "flip_case",
   "post": "FORALL(0, str.length(), i, ((str[i] >= 'a' && str[i] <= 'z') ==> (out[i] >= 'A' && out[i] <= 'Z')) && ((str[i] >= 'A' && str[i] <= 'Z') ==> (out[i] >= 'a' && out[i] <= 'z')))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
   },
   "ctrl_true": {
    "status": "ok",
@@ -288,11 +354,18 @@
  {
   "fn": "concatenate",
   "post": "out.empty() == (strings.empty())",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
   },
   "ctrl_true": {
    "status": "ok",
@@ -310,11 +383,18 @@
  {
   "fn": "get_positive",
   "post": "FORALL(0, out.size(), i, out[i] > 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -332,11 +412,18 @@
  {
   "fn": "unique",
   "post": "FORALL(0, out.size(), i, i > 0 ==> out[i] > out[i-1])",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -354,11 +441,18 @@
  {
   "fn": "fizz_buzz",
   "post": "count >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -376,11 +470,18 @@
  {
   "fn": "sort_even",
   "post": "out.size() == l.size()",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -398,7 +499,14 @@
  {
   "fn": "decode_cyclic",
   "post": "res_tmp.length() == s.length()",
+  "cannot_test": false,
   "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
+  },
+  "ctrl_named": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
@@ -420,7 +528,14 @@
  {
   "fn": "prime_fib",
   "post": "count == n ==> res_tmp == f1",
+  "cannot_test": false,
   "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  },
+  "ctrl_named": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
@@ -442,12 +557,14 @@
  {
   "fn": "car_race_collision",
   "post": "res_tmp == n*n",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -464,11 +581,18 @@
  {
   "fn": "change_base",
   "post": "out.length() > 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
   },
   "ctrl_true": {
    "status": "ok",
@@ -486,12 +610,14 @@
  {
   "fn": "triangle_area",
   "post": "res_tmp == (a * h) * 0.5",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -508,12 +634,14 @@
  {
   "fn": "median",
   "post": "(l.size() % 2 == 1 ==> res_tmp == l[l.size() / 2]) && (l.size() % 2 == 0 ==> res_tmp == 0.5 * (l[l.size() / 2] + l[l.size() / 2 - 1]))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -530,27 +658,36 @@
  {
   "fn": "is_palindrome",
   "post": "res_tmp == (text == string(text.rbegin(), text.rend()))",
+  "cannot_test": false,
   "spec": {
    "status": "compile_error",
    "err": "text.rbegin(), text.rend()))); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == (text == string(text.rbegin(), text.rend()))), 0); } return __orig;}\n      |                                                                                      ^\n"
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "compile_error",
-   "err": "; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                      ^\n"
+   "err": " { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                      ^\n"
   },
   "ctrl_exact": {
    "status": "compile_error",
-   "err": "o& res_tmp : f2s_mutants(__orig)) { bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                      ^\n"
+   "err": "& res_tmp : f2s_mutants(__orig)) {  bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                      ^\n"
   }
  },
  {
   "fn": "modp",
   "post": "out >= 1 && out < p",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 4
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -568,12 +705,14 @@
  {
   "fn": "add",
   "post": "res_tmp == x + y",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -590,12 +729,14 @@
  {
   "fn": "fib",
   "post": "res_tmp >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 1
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -612,11 +753,18 @@
  {
   "fn": "common",
   "post": "FORALL(0, out.size(), i, out[i] >= 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -634,7 +782,14 @@
  {
   "fn": "largest_prime_factor",
   "post": "n == res_tmp",
+  "cannot_test": false,
   "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  },
+  "ctrl_named": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
@@ -656,12 +811,14 @@
  {
   "fn": "sum_to_n",
   "post": "res_tmp == n * (n + 1) / 2",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -678,11 +835,18 @@
  {
   "fn": "derivative",
   "post": "out.size() == xs.size() - 1",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -700,12 +864,14 @@
  {
   "fn": "fibfib",
   "post": "ff[n] >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -722,11 +888,18 @@
  {
   "fn": "vowels_count",
   "post": "count >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 1
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -744,12 +917,14 @@
  {
   "fn": "fruit_distribution",
   "post": "res_tmp == n - atoi(num1.c_str()) - atoi(num2.c_str())",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -766,11 +941,18 @@
  {
   "fn": "search",
   "post": "max >= 0 || max == -1",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -788,11 +970,18 @@
  {
   "fn": "strange_sort_list",
   "post": "out.size() == lst.size()",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -810,9 +999,11 @@
  {
   "fn": "triangle_area",
   "post": "(a + b > c && a + c > b && b + c > a ==> res_tmp >= 0) && (res_tmp == -1 || abs(triangle_area(a, b, c) - res_tmp) <= 0.01)",
+  "cannot_test": false,
   "spec": {
    "status": "no_calls"
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -829,11 +1020,18 @@
  {
   "fn": "smallest_change",
   "post": "out >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -851,12 +1049,14 @@
  {
   "fn": "total_match",
   "post": "(num1 > num2 ==> res_tmp == lst2) && (num1 <= num2 ==> res_tmp == lst1)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -873,27 +1073,36 @@
  {
   "fn": "is_simple_power",
   "post": "res_tmp == (pow(n, round(log(x)/log(n))) == x)",
+  "cannot_test": false,
   "spec": {
    "status": "compile_error",
    "err": "p == (pow(n, round(log(x)/log(n))) == x)); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == (pow(n, round(log(x)/log(n))) == x)), 0); } return __orig;}\n      |                                                                                   ^\n"
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "compile_error",
-   "err": "lse; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                   ^\n"
+   "err": "se; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                   ^\n"
   },
   "ctrl_exact": {
    "status": "compile_error",
-   "err": "auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                   ^\n"
+   "err": "uto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                   ^\n"
   }
  },
  {
   "fn": "hex_key",
   "post": "FORALL(0, num.length(), i, (num[i] == '2' || num[i] == '3' || num[i] == '5' || num[i] == '7' || num[i] == 'B' || num[i] == 'D') ==> res_tmp > 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -911,11 +1120,18 @@
  {
   "fn": "numerical_letter_grade",
   "post": "out.size() == grades.size()",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -933,27 +1149,36 @@
  {
   "fn": "prime_length",
   "post": "res_tmp == (str.length() > 1 && FORALL(2, str.length()/2 + 1, i, str.length() % i != 0))",
+  "cannot_test": false,
   "spec": {
    "status": "compile_error",
    "err": " res_tmp = __orig; f2s_log(-1, (res_tmp == (str.length() > 1 && ([&]() { for(int i = 2; i < str.length() / 2 + 1; i++) { if(!(str.length() % i != 0)) return false; } return true; })())), 0); } return __orig;}\n      |                                                                                  ^\n"
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "compile_error",
-   "err": "true; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                  ^\n"
+   "err": "rue; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                  ^\n"
   },
   "ctrl_exact": {
    "status": "compile_error",
-   "err": "(auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                  ^\n"
+   "err": "auto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                  ^\n"
   }
  },
  {
   "fn": "solve",
   "post": "bi.length() > 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
   },
   "ctrl_true": {
    "status": "ok",
@@ -971,11 +1196,18 @@
  {
   "fn": "add",
   "post": "sum >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -993,11 +1225,15 @@
  {
   "fn": "get_row",
   "post": "FORALL(0, out.size() - 1, k, ((out[k][0] < out[k + 1][0]) || (out[k][0] == out[k + 1][0] && out[k][1] > out[k + 1][1])))",
+  "cannot_test": false,
   "spec": {
+   "status": "no_calls"
+  },
+  "ctrl_named": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1015,11 +1251,18 @@
  {
   "fn": "is_bored",
   "post": "sum >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1037,11 +1280,18 @@
  {
   "fn": "encode",
   "post": "out != \"\"",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 1
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 3,
+   "killed": 3
   },
   "ctrl_true": {
    "status": "ok",
@@ -1059,11 +1309,18 @@
  {
   "fn": "skjkasdkd",
   "post": "true",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1081,11 +1338,18 @@
  {
   "fn": "count_up_to",
   "post": "FORALL(0, out.size(), j, out[j] > 0 && out[j] < n)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1103,11 +1367,18 @@
  {
   "fn": "count_upper",
   "post": "count >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1125,11 +1396,18 @@
  {
   "fn": "words_string",
   "post": "FORALL(0, out.size(), i, (out[i].empty() ==> false))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1147,12 +1425,14 @@
  {
   "fn": "choose_num",
   "post": "((y >= x && y % 2 == 0) ==> res_tmp == y) && ((y > x && y % 2 == 1) ==> res_tmp == y - 1) && (y < x ==> res_tmp == -1)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1169,11 +1449,18 @@
  {
   "fn": "unique_digits",
   "post": "FORALL(0, out.size(), i, out[i] % 2 != 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1191,11 +1478,18 @@
  {
   "fn": "by_length",
   "post": "FORALL(0, out.size(), i, (out[i] == \"Zero\" || out[i] == \"One\" || out[i] == \"Two\" || out[i] == \"Three\" || out[i] == \"Four\" || out[i] == \"Five\" || out[i] == \"Six\" || out[i] == \"Seven\" || out[i] == \"Eight\" || out[i] == \"Nine\"))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1213,11 +1507,18 @@
  {
   "fn": "count_nums",
   "post": "num >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1235,12 +1536,14 @@
  {
   "fn": "exchange",
   "post": "res_tmp == \"YES\" || res_tmp == \"NO\"",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
    "killed": 3
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1257,11 +1560,18 @@
  {
   "fn": "minSubArraySum",
   "post": "min <= current",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1279,11 +1589,18 @@
  {
   "fn": "max_fill",
   "post": "out >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1301,12 +1618,14 @@
  {
   "fn": "get_closest_vowel",
   "post": "out.empty() || (find(vowels.begin(), vowels.end(), out[0]) != vowels.end())",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1323,12 +1642,14 @@
  {
   "fn": "match_parens",
   "post": "res_tmp == \"Yes\" || res_tmp == \"No\"",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
    "killed": 3
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1345,11 +1666,18 @@
  {
   "fn": "maximum",
   "post": "out.size() == k && is_sorted(out.begin(), out.end()) && out.back() >= out.front()",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 4
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1367,11 +1695,18 @@
  {
   "fn": "solution",
   "post": "sum >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1389,11 +1724,18 @@
  {
   "fn": "get_odd_collatz",
   "post": "FORALL(0, out.size(), i, out[i] % 2 != 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1411,12 +1753,14 @@
  {
   "fn": "intersection",
   "post": "(l <= 1 ==> res_tmp == \"NO\") && (l > 1 ==> res_tmp == \"YES\")",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
    "killed": 3
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1433,12 +1777,14 @@
  {
   "fn": "prod_signs",
   "post": "(arr.size() > 0 ==> res_tmp != -32768) && (arr.size() == 0 ==> res_tmp == -32768)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1455,11 +1801,18 @@
  {
   "fn": "minPath",
   "post": "out.size() == k",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1477,12 +1830,14 @@
  {
   "fn": "digits",
   "post": "(has == 0 ==> res_tmp == 0) && (has == 1 ==> res_tmp > 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1499,11 +1854,18 @@
  {
   "fn": "sum_squares",
   "post": "sum >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1521,11 +1883,18 @@
  {
   "fn": "can_arrange",
   "post": "max == -1 || (max > 0 && arr[max] <= arr[max-1])",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 4
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1543,12 +1912,14 @@
  {
   "fn": "largest_smallest_integers",
   "post": "maxneg <= 0 && minpos >= 0",
+  "cannot_test": true,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1565,7 +1936,14 @@
  {
   "fn": "special_factorial",
   "post": "bfact == res_tmp",
+  "cannot_test": false,
   "spec": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
+  },
+  "ctrl_named": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
@@ -1587,11 +1965,18 @@
  {
   "fn": "order_by_points",
   "post": "FORALL(0, nums.size(), i, (i == 0 || sumdigit[i] >= sumdigit[i-1]))",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 1
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1609,12 +1994,14 @@
  {
   "fn": "get_matrix_triples",
   "post": "res_tmp >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 1
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1631,11 +2018,18 @@
  {
   "fn": "sorted_list_sum",
   "post": "FORALL(0, out.size(), i, out[i].length() % 2 == 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1653,12 +2047,14 @@
  {
   "fn": "x_or_y",
   "post": "(n >= 2 && isp == true ==> res_tmp == x) && (n < 2 || isp == false ==> res_tmp == y)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 4
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1675,11 +2071,18 @@
  {
   "fn": "double_the_difference",
   "post": "sum >= 0",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 2
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1697,11 +2100,18 @@
  {
   "fn": "compare",
   "post": "out.size() == game.size()",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
-   "killed": 0
+   "killed": 3
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",
@@ -1719,12 +2129,14 @@
  {
   "fn": "Strongest_Extension",
   "post": "strongest.length() > 0 && max >= -1000",
+  "cannot_test": true,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1741,28 +2153,32 @@
  {
   "fn": "cycpattern_check",
   "post": "res_tmp == (a.find(b) != string::npos || EXISTS(0, b.size(), i, a.find(b.substr(i) + b.substr(0, i)) != string::npos))",
+  "cannot_test": false,
   "spec": {
    "status": "compile_error",
    "err": "g(-1, (res_tmp == (a.find(b) != string::npos || ([&]() { for(int i = 0; i < b.size(); i++) { if(a.find(b.substr(i) + b.substr(0,i)) != string::npos) return true; } return false; })())), 0); } return __orig;}\n      |                                                                                   ^\n"
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "compile_error",
-   "err": "lse; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                   ^\n"
+   "err": "se; { int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (true); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (true), 0); } return __orig;}\n      |                                                                                   ^\n"
   },
   "ctrl_exact": {
    "status": "compile_error",
-   "err": "auto& res_tmp : f2s_mutants(__orig)) { bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                   ^\n"
+   "err": "uto& res_tmp : f2s_mutants(__orig)) {  bool __ok = (res_tmp == __orig); f2s_log(__mi, __ok, !(res_tmp == __orig)); __mi++; } } { auto& res_tmp = __orig; f2s_log(-1, (res_tmp == __orig), 0); } return __orig;}\n      |                                                                                   ^\n"
   }
  },
  {
   "fn": "even_odd_count",
   "post": "(n2 + n1 == w.length()) && (n2 >= 0) && (n1 >= 0)",
+  "cannot_test": true,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1779,12 +2195,14 @@
  {
   "fn": "do_algebra",
   "post": "isfinite(res_tmp)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1801,12 +2219,14 @@
  {
   "fn": "solve",
   "post": "out.length() == s.length()",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 3,
-   "killed": 0
+   "killed": 3
   },
+  "ctrl_named": null,
   "ctrl_true": {
    "status": "ok",
    "orig_holds": true,
@@ -1823,11 +2243,18 @@
  {
   "fn": "generate_integers",
   "post": "FORALL(0, out.size(), i, out[i] % 2 == 0)",
+  "cannot_test": false,
   "spec": {
    "status": "ok",
    "orig_holds": true,
    "mutants": 4,
    "killed": 0
+  },
+  "ctrl_named": {
+   "status": "ok",
+   "orig_holds": true,
+   "mutants": 4,
+   "killed": 4
   },
   "ctrl_true": {
    "status": "ok",

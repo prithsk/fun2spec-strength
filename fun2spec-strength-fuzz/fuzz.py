@@ -14,6 +14,7 @@ usage: python3 fuzz.py <fun2spec>/data/humaneval <results.jsonl> <res_model.json
 """
 import ast, json, os, pathlib, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
+from names import point_at
 
 REPO, RESULTS, BASE, OUT = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 FORCE = {'true': 'true', 'exact': 'res_tmp == __orig'}.get(sys.argv[6]) if '--post' in sys.argv else None
@@ -41,7 +42,7 @@ static void f2s_end(char kind, size_t id) {
 '''
 
 STUB = ("{{{ret} __orig = {expr}; {{ int __mi = 0; for (auto& res_tmp : f2s_mutants(__orig)) "
-        "{{ bool __ok = ({post}); f2s_mut(__mi, __ok, !(res_tmp == __orig)); __mi++; }} }} "
+        "{{ {alias} bool __ok = ({mpost}); f2s_mut(__mi, __ok, !(res_tmp == __orig)); __mi++; }} }} "
         "{{ auto& res_tmp = __orig; f2s_orig(({post})); }} return __orig;}}")
 
 def split_params(s):
@@ -69,7 +70,8 @@ def program(cpp_file, name, post):
     header = fn[m.start():m.end()].replace(name, name + '__impl', 1)
     fn = fn[:m.start()] + f'{ret} {name}({decl});\n' + header + fn[m.end():]
     if post is not None:
-        fn = re.sub(r'\breturn\b(.*?);', lambda x: STUB.format(ret=ret, expr=x.group(1), post=post), fn)
+        fn = re.sub(r'\breturn\b(.*?);', lambda x: STUB.format(ret=ret, expr=x.group(1), post=post,
+                    **dict(zip(('alias', 'mpost'), point_at(x.group(1).strip(), post)))), fn)
     tests = re.sub(r'\bint\s+main\s*\(\s*\)', 'void f2s_test_main()', tests)
     tests = re.sub(r'\breturn\s+0\s*;', 'return;', tests)
     wrapper = f'''
@@ -152,6 +154,8 @@ def score(job):
     res = {'fn': row['function name'], 'post': row['postcondition'], 'file': f.name,
            'calls_itself': bool(re.search(r'\b' + re.escape(row['function name']) + r'\s*\(', row['cpp_post'])),
            'base_killed': base['spec']['killed'], 'base_mutants': base['spec']['mutants']}
+    if base['cannot_test']:
+        return {**res, 'status': 'cannot_test'}
     valid = validate(row)
     if valid is None:
         return {**res, 'status': 'validator_failed'}

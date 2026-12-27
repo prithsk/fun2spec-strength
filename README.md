@@ -20,12 +20,15 @@ one test call. Wrong answers equal to the real output on every call are skipped.
 
 ## Checks that the harness works
 
-Every function also runs two control postconditions:
+Every function also runs control postconditions:
 
 - `true` must reject 0% of wrong answers
 - `res_tmp == <real output>` must reject 100%
+- the same check written with the function's own variable name, like
+  `out == <real output>`, must reject 100%. This one runs where every return uses
+  one plain variable. The old harness scored 0% on it.
 
-Both controls came out exactly right for every model (see `table.csv`). The
+All controls came out exactly right for every model (see `table.csv`). The
 postcondition under test also held on every correct output, which matches
 Fun2spec's own result.
 
@@ -33,21 +36,41 @@ Fun2spec's own result.
 
 | Model | Passed Fun2spec check | Wrong answers rejected | Passing specs that reject none |
 |---|---|---|---|
-| Qwen2.5-32B-Instruct | 103 / 129 | 53.1% | 19 / 78 |
-| Qwen3-32B | 91 / 127 | 45.7% | 28 / 69 |
-| Qwen2.5-Coder-7B-Instruct | 85 / 142 | 26.4% | 56 / 80 |
+| Qwen2.5-32B-Instruct | 103 / 129 | 59.0% | 14 / 77 |
+| Qwen3-32B | 91 / 127 | 59.2% | 13 / 66 |
+| Qwen2.5-Coder-7B-Instruct | 85 / 142 | 54.3% | 17 / 73 |
 | gemma-2-9b-it | 59 / 130 | 69.4% | 10 / 51 |
-| Phi-4-mini-instruct | 41 / 141 | 56.0% | 11 / 35 |
-| Llama-3.1-8B-Instruct | 28 / 151 | 26.4% | 16 / 25 |
+| Phi-4-mini-instruct | 41 / 141 | 66.1% | 6 / 32 |
+| Llama-3.1-8B-Instruct | 28 / 151 | 33.7% | 11 / 23 |
 | QwQ-32B (small sample) | 10 / 22 | 80.0% | 0 / 8 |
+| **All** | | **59.1%** | **71 / 330** |
+
+### Correction, December 27, 2026
+
+Earlier versions of this table were wrong, and they made many specs look weaker
+than they are. A spec can name the function's own variable, like `count >= 0`,
+and Fun2spec accepts that because it runs the spec inside the function. My
+harness only put wrong answers into `res_tmp`, so those specs only ever saw the
+correct output and scored zero.
+
+`names.py` now points that name at the wrong answers too. The specs that reject
+nothing went from 136 of 339 to 71 of 330, and Qwen2.5-Coder-7B went from 27.5%
+to 54.3%.
 
 The pass rate and the strength do not line up. Qwen2.5-Coder-7B passes 60% of
-its contracts, but those contracts reject only 26% of wrong answers, and 56 of
-the 80 that ran reject no wrong answer at all. gemma-2-9b passes fewer (45%), but
-its passing contracts reject 69%.
+its contracts, and those contracts reject 54% of wrong answers. gemma-2-9b passes
+fewer (45%), but its passing contracts reject 69%.
+
+Example: for `get_positive`, three models wrote that each number in the output is
+above 0. An empty list passes that spec, and so does the right list in reverse.
 
 The paper notes that its correct / strongest labels involve subjective
 judgment. This gives an automatic number for the same question.
+
+## Does more input help?
+
+Not much. Up to 1000 new inputs per function moved the rejection rate from 59.1%
+to 60.5%. The details are in `fun2spec-strength-fuzz`.
 
 ## Limits
 
@@ -56,7 +79,13 @@ judgment. This gives an automatic number for the same question.
   not the same as wrong.
 - A few functions are skipped where the rewrite does not compile (for example
   `return` inside a nested lambda). `tested` in `table.csv` counts only functions
-  where the spec and both controls ran.
+  where the spec and the controls ran.
+- Six specs are left out because they only name a piece of the output, like `n1`
+  in `return {n2,n1};`, and the harness cannot swap that piece.
+- Three specs that index into the output crash on an empty wrong answer before
+  they give any result, so they are left out too.
+- `table.csv` still counts five specs that crash partway through the test calls.
+  The results table above leaves them out.
 
 ## Run it
 
@@ -82,4 +111,4 @@ The HumanEval C++ files and the generated postconditions come from Bloomberg's
 Copyright (c) 2024 Bloomberg Finance L.P.). This repo adds only the
 mutation-testing harness and the results.
 
-Note: rerunning on another g++ version can move a few rows by under half a percent, because some postconditions read past the end of an empty wrong-answer list, which is undefined behavior in C++. table.csv is the latest run; the README table is the first run.
+Note: rerunning on another g++ version can move a few rows by under half a percent, because some postconditions read past the end of an empty wrong-answer list, which is undefined behavior in C++. The numbers here use g++ 13.
