@@ -1,8 +1,8 @@
 # How strong are Fun2spec's passing contracts?
 
-[![Demo of 330 Fun2spec specs as holes in a plate, with 1,258 wrong answers falling on them](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/fun2spec-strength@66e2c0fc32/docs/demo.mp4)
+[![Demo of 330 Fun2spec specs as holes in a plate, with 1,258 wrong answers falling on them](docs/demo.webp)](https://cdn.jsdelivr.net/gh/prithsk/fun2spec-strength@739defd717/docs/demo.mp4)
 
-[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/fun2spec-strength@66e2c0fc32/docs/demo.mp4). Each hole is one spec and each white ball is one wrong answer. A hole gets wider when its spec lets more wrong answers through. Sascha Ende made the music and it comes from [ende.app](https://ende.app/en) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
+[Watch the demo with sound](https://cdn.jsdelivr.net/gh/prithsk/fun2spec-strength@739defd717/docs/demo.mp4). Each hole is one spec and each white ball is one wrong answer. A hole gets wider when its spec lets more wrong answers through. Sascha Ende made the music and it comes from [ende.app](https://ende.app/en) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I trimmed it for length.
 
 Fun2spec counts a postcondition as good if it holds on every test call. That
 check says the contract is true. It does not say the contract is strong: a
